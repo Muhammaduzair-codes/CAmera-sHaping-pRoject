@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberVision AR — Real-time Sci-Fi Hand-Tracking AR Camera with holographic shaders, 2D/3D shape recognition, and gesture controls.">
+  <title>CyberVision AR — Sci-Fi Hand-Tracking Camera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/style.css">
+  <!-- MediaPipe Hands & Camera Utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Control Bar -->
+    <header class="hud-header">
+      <div class="logo">
+        <span class="cyber-icon" aria-hidden="true">👁️</span>
+        <div>
+          <h1>CYBER<span class="accent">VISION</span> AR</h1>
+          <p class="subtitle">WEB CAM EDITION · LINKED TO <code>web/</code> &amp; <code>main.py</code></p>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-badge">FPS: <span id="fps-counter">60</span></div>
+        <div class="stat-badge">HANDS: <span id="hands-count">0</span></div>
+        <div class="stat-badge">SHAPE: <span id="shape-name">2D QUAD</span></div>
+        <div class="stat-badge">MODE: <span id="mode-name">1: STRIPES</span></div>
+      </div>
+    </header>
+
+    <!-- Main Canvas Viewport -->
+    <main class="viewport-wrapper">
+      <video id="input-video" playsinline style="display:none;"></video>
+      <canvas id="output-canvas" width="1280" height="720"></canvas>
+
+      <!-- Sci-fi Corner Brackets Overlay -->
+      <div class="corner-bracket top-left"></div>
+      <div class="corner-bracket top-right"></div>
+      <div class="corner-bracket bottom-left"></div>
+      <div class="corner-bracket bottom-right"></div>
+
+      <!-- Optional Camera Status Banner (updated by web/app.js) -->
+      <div id="camera-status" class="camera-status" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="camera-status-text">Initializing webcam &amp; MediaPipe Hand Landmarker...</span>
+      </div>
+
+      <!-- Project Guide & Python Desktop Connection Overlay -->
+      <aside id="guide-panel" class="guide-panel hidden" aria-label="Controls and Project Info">
+        <div class="guide-header">
+          <h2>CYBERVISION AR // CONTROLS &amp; REPO CONNECTION</h2>
+          <button class="cyber-btn small-btn" id="btn-close-guide" type="button">CLOSE [?]</button>
+        </div>
+        <div class="guide-grid">
+          <section class="guide-card">
+            <h3>HAND GESTURES</h3>
+            <ul>
+              <li><strong>Finger Snap</strong> — Cycle shader mode (1–4)</li>
+              <li><strong>Hand Clap</strong> — Toggle 2D / 3D hologram mode</li>
+              <li><strong>Hand Wave</strong> — Show / hide HUD coordinates</li>
+              <li><strong>O-Sign / 2-Hand Circle</strong> — Circle (O) hologram</li>
+              <li><strong>Finger Heart / 2-Hand Heart</strong> — Heart hologram</li>
+            </ul>
+          </section>
+          <section class="guide-card">
+            <h3>KEYBOARD SHORTCUTS</h3>
+            <ul>
+              <li><code>1</code> – <code>4</code> — Switch shader modes</li>
+              <li><code>B</code> — Toggle 3D prism / extruded mode</li>
+              <li><code>F</code> — Toggle full-screen thermal vision</li>
+              <li><code>Space</code> / <code>R</code> — Freeze shape in mid-air</li>
+              <li><code>C</code> — Clear frozen shapes &nbsp;|&nbsp; <code>S</code> — Snapshot</li>
+            </ul>
+          </section>
+          <section class="guide-card">
+            <h3>PYTHON DESKTOP EDITION</h3>
+            <p>Want 60+ FPS native OpenCV rendering with video fallback (<code>project refrence.mp4</code>)?</p>
+            <pre>pip install -r requirements.txt
+python main.py</pre>
+            <div class="guide-links">
+              <a href="web/index.html">Standalone Web View (<code>web/index.html</code>)</a>
+              <a href="README.md">Project Documentation (<code>README.md</code>)</a>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Interactive Control Deck -->
+    <footer class="control-deck">
+      <div class="btn-group">
+        <button class="cyber-btn active" data-mode="1" type="button">1: STRIPES</button>
+        <button class="cyber-btn" data-mode="2" type="button">2: HALFTONE</button>
+        <button class="cyber-btn" data-mode="3" type="button">3: NEON GLOW</button>
+        <button class="cyber-btn" data-mode="4" type="button">4: THERMAL WARP</button>
+      </div>
+
+      <div class="btn-group">
+        <button class="cyber-btn toggle-btn" id="btn-3d" type="button">3D MODE [B]</button>
+        <button class="cyber-btn toggle-btn" id="btn-thermal" type="button">THERMAL MODE [F]</button>
+        <button class="cyber-btn action-btn" id="btn-freeze" type="button">FREEZE [SPACE]</button>
+        <button class="cyber-btn action-btn" id="btn-clear" type="button">CLEAR [C]</button>
+        <button class="cyber-btn action-btn" id="btn-snapshot" type="button">📸 SNAPSHOT [S]</button>
+        <button class="cyber-btn action-btn" id="btn-guide" type="button">GUIDE [?]</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="web/app.js"></script>
+</body>
+</html>
